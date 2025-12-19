@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft - Играй и создавай</title>
+    <style>
+        /* Базовые стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        /* Навигация */
+        nav {
+            background-color: #2e7d32;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        /* Основной контент */
+        .section {
+            min-height: 100vh;
+            padding: 100px 20px 50px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Герой-секция */
+        #hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1200&q=80') center/cover;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #ff9800;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 10px;
+        }
+        
+        /* Особенности */
+        #features {
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 50px;
+            color: #2e7d32;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+        }
+        
+        .feature img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        /* Режимы игры */
+        #modes {
+            background-color: #e8f5e9;
+        }
+        
+        .modes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .mode {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .mode img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .mode-content {
+            padding: 20px;
+        }
+        
+        /* Существа */
+        #mobs {
+            background-color: white;
+        }
+        
+        .mobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .mob {
+            text-align: center;
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .mob img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+        
+        /* Загрузка */
+        #download {
+            background-color: #2e7d32;
+            color: white;
+            text-align: center;
+        }
+        
+        .platforms {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .platform {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 150px;
+        }
+        
+        /* Футер */
+        footer {
+            background-color: #1b5e20;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">MINECRAFT</a>
+            <div class="nav-links">
+                <a href="#hero">Главная</a>
+                <a href="#features">Особенности</a>
+                <a href="#modes">Режимы</a>
+                <a href="#mobs">Существа</a>
+                <a href="#download">Скачать</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section id="hero" class="section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Играй. Строй. Твори.</h1>
+                <p>Бесконечный мир приключений ждёт тебя</p>
+                <a href="#download" class="btn">Начать игру</a>
+                <a href="#features" class="btn" style="background-color: #2e7d32;">Узнать больше</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Особенности -->
+    <section id="features" class="section">
+        <div class="container">
+            <h2 class="section-title">Почему Minecraft?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <img src="https://masterpiecer-images.s3.yandex.net/cc8cc2a88d0411eeb6dc2631fd27757d:upscaled" alt="Мир Minecraft">
+                    <h3>Открытый мир</h3>
+                    <p>Исследуй бесконечные земли, горы, леса и пещеры</p>
+                </div>
+                
+                <div class="feature">
+                    <img src="https://masterpiecer-images.s3.yandex.net/9f1f1922ad6a11ee8db02e703d58be2f:upscaled" alt="Строительство">
+                    <h3>Строй что хочешь</h3>
+                    <p>Создавай дома, замки, города и целые миры</p>
+                </div>
+                
+                <div class="feature">
+                    <img src="https://img-eshop.cdn.nintendo.net/i/b5d7bf086ff076507ed408078f47e29ebee56d6511a2b629a053735d823047f2.jpg?w=1000" alt="Приключения">
+                    <h3>Настоящие приключения</h3>
+                    <p>Сражайся с монстрами, ищи сокровища, побеждай боссов</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Режимы игры -->
+    <section id="modes" class="section">
+        <div class="container">
+            <h2 class="section-title">Режимы игры</h2>
+            <div class="modes-grid">
+                <div class="mode">
+                    <img src="https://img.freepik.com/premium-photo/pixelated-landscape-with-waterfall-lake_1075309-27238.jpg?semt=ais_hybrid&w=740&q=80" alt="Выживание">
+                    <div class="mode-content">
+                        <h3>Выживание</h3>
+                        <p>Добывай ресурсы, строй укрытие, выживай ночью</p>
+                    </div>
+                </div>
+                
+                <div class="mode">
+                    <img src="https://avatars.mds.yandex.net/i?id=5eb5b77542452b6727ac2545a1b8267d13b5f620-17397223-images-thumbs&n=13" alt="Творчество">
+                    <div class="mode-content">
+                        <h3>Творчество</h3>
+                        <p>Летай и создавай без ограничений ресурсов</p>
+                    </div>
+                </div>
+                
+                <div class="mode">
+                    <img src="https://img.freepik.com/premium-photo/location-game-style-minecraft_1055732-25359.jpg?semt=ais_hybrid&w=740&q=80" alt="Приключение">
+                    <div class="mode-content">
+                        <h3>Приключение</h3>
+                        <p>Играй в карты, созданные другими игроками</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Существа -->
+    <section id="mobs" class="section">
+        <div class="container">
+            <h2 class="section-title">Существа мира Minecraft</h2>
+            <div class="mobs-grid">
+                <div class="mob">
+                    <img src="https://i.pinimg.com/236x/8b/6c/07/8b6c07d6fd93ec50467c845722777917.jpg?nii=t" alt="Крипер">
+                    <h3>Крипер</h3>
+                    <p>Тихий и опасный взрывающийся моб</p>
+                </div>
+                
+                <div class="mob">
+                    <img src="https://i.pinimg.com/originals/2b/b8/c8/2bb8c89ea558f9b3302e0bae40cf1a55.png" alt="Зомби">
+                    <h3>Зомби</h3>
+                    <p>Медленный, но опасный в группе</p>
+                </div>
+                
+                <div class="mob">
+                    <img src="https://fbi.cults3d.com/uploaders/14140810/illustration-file/9c23ab3a-a0e1-4528-b7a8-baaadd731a14/skeleton1.jpg" alt="Скелет">
+                    <h3>Скелет</h3>
+                    <p>Стреляет из лука на расстоянии</p>
+                </div>
+                
+                <div class="mob">
+                    <img src="https://i.pinimg.com/474x/73/85/b7/7385b70f957af724862c199795048f67.jpg?nii=t" alt="Эндермен">
+                    <h3>Эндермен</h3>
+                    <p>Высокий моб, который телепортируется</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Загрузка -->
+    <section id="download" class="section">
+        <div class="container">
+            <h2 class="section-title">Начни играть прямо сейчас</h2>
+            <p style="font-size: 20px; margin-bottom: 30px;">Присоединяйся к миллионам игроков по всему миру</p>
+            
+            <div class="platforms">
+                <div class="platform">
+                    <h3>Windows/Mac</h3>
+                    <p>Компьютер</p>
+                </div>
+                
+                <div class="platform">
+                    <h3>Android/iOS</h3>
+                    <p>Телефон</p>
+                </div>
+                
+                <div class="platform">
+                    <h3>Консоли</h3>
+                    <p>Xbox, PlayStation</p>
+                </div>
+            </div>
+            
+            <a href="#" class="btn" style="background-color: #ff9800; font-size: 18px;">Скачать игру</a>
+            <p style="margin-top: 20px; opacity: 0.9;">Бесплатная пробная версия доступна</p>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <h3 style="margin-bottom: 20px;">MINECRAFT</h3>
+            <div style="margin-bottom: 20px;">
+                <a href="#hero" style="color: white; margin: 0 15px;">Главная</a>
+                <a href="#features" style="color: white; margin: 0 15px;">Особенности</a>
+                <a href="#modes" style="color: white; margin: 0 15px;">Режимы</a>
+                <a href="#mobs" style="color: white; margin: 0 15px;">Существа</a>
+            </div>
+            <p>© 2023 Minecraft. Это учебный проект.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
